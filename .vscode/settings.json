@@ -1,0 +1,7 @@
+{
+  "github.copilot.chat.commitMessageGeneration.instructions": [
+    {
+      "text": "Write a Conventional Commits subject line: type(scope): summary, in the imperative, at most 72 characters. Types: feat, fix, docs, test, refactor, chore. Scope is the area changed, such as api, rules, audit, or docs. After a blank line, explain what changed and why in short wrapped lines. End with a line Refs: CR-<number> when the change belongs to a change request. Never include card numbers, tokens, or customer data."
+    }
+  ]
+}
