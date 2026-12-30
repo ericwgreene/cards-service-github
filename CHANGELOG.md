@@ -6,6 +6,10 @@ All notable changes to this service are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- `GET /health` checks the database and returns the app `version` and `database` status, or a
+  503 `database_unavailable` problem when the database can't be reached.
+
 ## [2.1.0] - 2025-09-30
 
 ### Added
