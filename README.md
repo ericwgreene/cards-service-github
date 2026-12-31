@@ -114,6 +114,18 @@ curl -X POST http://127.0.0.1:8000/cards/CRD-2001/authorizations \
   -d '{"merchant_name":"Synthetic Grocer","merchant_category":"5411","amount_minor":4250,"currency":"USD"}'
 ```
 
+## Endpoints
+
+| Method and path | Description |
+|---|---|
+| `GET /health` | Check service and database health. |
+| `GET /cards` | List cards, optionally filtered by `status`. |
+| `GET /cards/{id}` | Get a card. |
+| `POST /cards/{id}/authorizations` | Decide a purchase authorization. |
+| `GET /cards/{id}/authorizations` | List decisions in order; `approved=true` or `approved=false` filters approvals or declines. Omit it for both. |
+| `POST /cards/{id}/close` | Close a card. |
+| `GET /audit-events` | List audit events. |
+
 ## Configuration
 
 Settings come from environment variables prefixed with `CARDS_` (`src/cards/config.py`):

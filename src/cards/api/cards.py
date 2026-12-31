@@ -49,10 +49,13 @@ def authorize(
 
 @router.get("/{card_id}/authorizations", response_model=list[AuthorizationOut])
 def list_authorizations(
-    card_id: str, service: CardServiceDep, session: SessionDep
+    card_id: str, service: CardServiceDep, session: SessionDep, approved: bool | None = None
 ) -> list[AuthorizationOut]:
     service.get(card_id)
-    return [_authorization_out(a) for a in authorizations_repo.list_for_card(session, card_id)]
+    return [
+        _authorization_out(a)
+        for a in authorizations_repo.list_for_card(session, card_id, approved=approved)
+    ]
 
 
 @router.post("/{card_id}/close", response_model=CardOut)
