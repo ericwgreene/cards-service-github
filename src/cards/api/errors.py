@@ -1,7 +1,7 @@
 """Problem details (RFC 9457) for every error response (docs/adr/0002).
 
 Status codes: 400 malformed request, 404 unknown card, 409 the card's state doesn't allow the
-change. A declined authorization is a 200 response, not an error.
+change, 503 database unavailable. A declined authorization is a 200 response, not an error.
 """
 
 from typing import Any
