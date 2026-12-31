@@ -44,7 +44,9 @@ currency:
 2. The service loads the card and its tier's `CardTierPolicy` and builds an `AuthorizationContext`.
 3. `authorization_rules.first_decline` runs `DEFAULT_RULES` in order; the first decline code wins.
 4. The decision is stored, approved or declined, with its decline code (since 2.0.0).
-   `GET /cards/{id}/authorizations` lists both.
+   `GET /cards/{id}/authorizations` lists both in decision order. The optional `approved=true`
+   or `approved=false` query parameter filters approvals or declines in the repository query;
+   an invalid boolean returns a 400 validation problem.
 5. An audit event (`authorization.approved` or `authorization.declined`) is added, and the
    transaction commits.
 

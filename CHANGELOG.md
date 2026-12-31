@@ -11,6 +11,7 @@ All notable changes to this service are documented here. The format follows
   503 `database_unavailable` problem when the database can't be reached.
 - `GET /cards?status=active` and `GET /cards?status=closed` list only cards with the requested
   status; other `status` values return a 400 validation problem.
+- `GET /cards/{id}/authorizations` supports filtering by the `approved` decision.
 
 ## [2.1.0] - 2025-09-30
 
