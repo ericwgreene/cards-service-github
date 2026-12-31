@@ -18,6 +18,12 @@ class CardNotFound(CardsError):
     title = "Card not found"
 
 
+class DatabaseUnavailable(CardsError):
+    status = 503
+    code = "database_unavailable"
+    title = "Database unavailable"
+
+
 class CardStateConflict(CardsError):
     """The card is in a state that doesn't allow the requested change."""
 
