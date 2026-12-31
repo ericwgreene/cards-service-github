@@ -29,8 +29,9 @@ four digits for display, a currency, a tier (`classic`, `gold`, `corporate`), an
 or `closed`). The service never stores or returns a full card number, and the API never returns the
 token.
 
-`GET /cards` lists all cards in id order. Its optional `status` query parameter filters the database
-query to `active` or `closed` cards; other values produce a 400 validation problem.
+`GET /cards` lists every card in id order. `GET /cards?status=active` and
+`GET /cards?status=closed` list only cards with the requested status. Any other `status` value
+produces a 400 validation problem.
 
 Closing a card (`POST /cards/{id}/close`) is final. Closing a closed card is a 409.
 

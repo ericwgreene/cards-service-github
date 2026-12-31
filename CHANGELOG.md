@@ -9,7 +9,8 @@ All notable changes to this service are documented here. The format follows
 ### Added
 - `GET /health` checks the database and returns the app `version` and `database` status, or a
   503 `database_unavailable` problem when the database can't be reached.
-- `GET /cards` supports filtering by `status` (`active` or `closed`).
+- `GET /cards?status=active` and `GET /cards?status=closed` list only cards with the requested
+  status; other `status` values return a 400 validation problem.
 
 ## [2.1.0] - 2025-09-30
 
