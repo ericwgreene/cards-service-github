@@ -1,3 +1,5 @@
+from typing import Literal
+
 from fastapi import APIRouter, status
 
 from cards.api.deps import ActorDep, CardServiceDep, SessionDep
@@ -12,8 +14,10 @@ router = APIRouter(prefix="/cards", tags=["cards"])
 
 
 @router.get("", response_model=list[CardOut])
-def list_cards(session: SessionDep) -> list[CardOut]:
-    return [CardOut.model_validate(card) for card in cards_repo.list_all(session)]
+def list_cards(
+    session: SessionDep, status: Literal["active", "closed"] | None = None
+) -> list[CardOut]:
+    return [CardOut.model_validate(card) for card in cards_repo.list_all(session, status=status)]
 
 
 @router.get("/{card_id}", response_model=CardOut)
